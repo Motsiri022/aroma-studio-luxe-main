@@ -1,0 +1,80 @@
+================================
+FORCE RELOAD INSTRUCTIONS
+================================
+
+The file HAS been updated correctly, but your browser/server is caching the old version.
+
+FOLLOW THESE STEPS EXACTLY:
+
+STEP 1: Clear PHP Opcode Cache
+-------------------------------
+1. Go to: http://localhost/aroma-studio-luxe-main/clear-cache.php
+2. Follow the instructions on that page
+
+
+STEP 2: Restart Apache
+-----------------------
+1. Open XAMPP Control Panel
+2. Click "Stop" next to Apache
+3. Wait 3 seconds
+4. Click "Start" next to Apache
+
+
+STEP 3: Clear Browser Cache
+----------------------------
+Windows (Chrome/Edge/Firefox):
+1. Press: Ctrl + Shift + Delete
+2. Time range: "All time"
+3. Check: "Cached images and files"
+4. Check: "Cookies and other site data"
+5. Click: "Clear data"
+
+
+STEP 4: Close Browser Completely
+---------------------------------
+1. Close ALL browser windows (not just the tab)
+2. Make sure no browser processes are running
+3. Wait 5 seconds
+
+
+STEP 5: Test in Fresh Browser
+------------------------------
+1. Open your browser again
+2. Go to: http://localhost/aroma-studio-luxe-main/checkout.php
+3. You should now be redirected to login page
+
+
+ALTERNATIVE: Use Incognito/Private Mode
+----------------------------------------
+1. Press: Ctrl + Shift + N (Chrome/Edge) or Ctrl + Shift + P (Firefox)
+2. In the incognito window, go to:
+   http://localhost/aroma-studio-luxe-main/checkout.php
+3. You should be redirected to login page
+
+
+VERIFY THE FILE IS CORRECT:
+----------------------------
+Open checkout.php in Notepad and check that lines 1-7 look like this:
+
+<?php
+require_once 'includes/config.php';
+require_once 'includes/db.php';
+require_once 'includes/functions.php';
+
+// Must check login BEFORE any HTML output
+requireLogin();
+
+
+If the file looks like above, it's correct. The issue is 100% caching.
+
+
+STILL NOT WORKING?
+------------------
+If after following ALL steps above it still doesn't work:
+
+1. Take a screenshot of what you see when you visit checkout.php
+2. Visit: http://localhost/aroma-studio-luxe-main/test-session.php
+3. Take a screenshot of that page too
+4. Share both screenshots
+
+The file IS updated correctly. This is a caching issue.

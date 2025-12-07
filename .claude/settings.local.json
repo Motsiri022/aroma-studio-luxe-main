@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mkdir:*)",
+      "Bash(npm install)",
+      "Bash(npm run build:css:*)",
+      "Bash(php --version:*)",
+      "Bash(mysql:*)",
+      "Bash(cat:*)",
+      "Bash(curl:*)",
+      "Bash(php -r:*)",
+      "Bash(find:*)",
+      "Bash(chmod:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

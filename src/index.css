@@ -1,0 +1,215 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* The Aroma Studio - Luxury Dark Gold Theme */
+    --background: 0 0% 4%;
+    --foreground: 40 30% 92%;
+
+    --card: 0 0% 7%;
+    --card-foreground: 40 30% 92%;
+
+    --popover: 0 0% 7%;
+    --popover-foreground: 40 30% 92%;
+
+    --primary: 43 74% 49%;
+    --primary-foreground: 0 0% 4%;
+
+    --secondary: 0 0% 12%;
+    --secondary-foreground: 40 30% 92%;
+
+    --muted: 0 0% 15%;
+    --muted-foreground: 40 10% 60%;
+
+    --accent: 43 60% 40%;
+    --accent-foreground: 40 30% 92%;
+
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 40 30% 92%;
+
+    --success: 142 71% 45%;
+    --success-foreground: 0 0% 100%;
+
+    --border: 43 30% 20%;
+    --input: 0 0% 15%;
+    --ring: 43 74% 49%;
+
+    --radius: 0.25rem;
+
+    /* Custom luxury colors */
+    --gold: 43 74% 49%;
+    --gold-light: 43 80% 60%;
+    --gold-dark: 43 70% 35%;
+    --amber: 36 90% 45%;
+    --champagne: 40 40% 75%;
+    --cream: 40 30% 92%;
+    --noir: 0 0% 4%;
+    --charcoal: 0 0% 10%;
+
+    /* Gradients */
+    --gradient-gold: linear-gradient(135deg, hsl(43 74% 49%) 0%, hsl(36 90% 45%) 50%, hsl(43 70% 35%) 100%);
+    --gradient-dark: linear-gradient(180deg, hsl(0 0% 4%) 0%, hsl(0 0% 8%) 100%);
+    --gradient-shimmer: linear-gradient(90deg, transparent 0%, hsl(43 74% 49% / 0.3) 50%, transparent 100%);
+
+    /* Shadows */
+    --shadow-gold: 0 4px 30px hsl(43 74% 49% / 0.15);
+    --shadow-elegant: 0 10px 50px hsl(0 0% 0% / 0.5);
+
+    --sidebar-background: 0 0% 7%;
+    --sidebar-foreground: 40 30% 92%;
+    --sidebar-primary: 43 74% 49%;
+    --sidebar-primary-foreground: 0 0% 4%;
+    --sidebar-accent: 0 0% 12%;
+    --sidebar-accent-foreground: 40 30% 92%;
+    --sidebar-border: 43 30% 20%;
+    --sidebar-ring: 43 74% 49%;
+  }
+
+  .dark {
+    --background: 0 0% 4%;
+    --foreground: 40 30% 92%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+  }
+}
+
+@layer components {
+  .luxury-text {
+    @apply bg-gradient-to-r from-gold via-champagne to-gold bg-clip-text text-transparent;
+  }
+
+  .gold-border {
+    @apply border border-gold/30;
+  }
+
+  .gold-glow {
+    box-shadow: 0 0 30px hsl(43 74% 49% / 0.2), 0 0 60px hsl(43 74% 49% / 0.1);
+  }
+
+  .shimmer {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .shimmer::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: var(--gradient-shimmer);
+    animation: shimmer 3s infinite;
+  }
+
+  .luxury-card {
+    @apply bg-card border border-gold/20 rounded-sm transition-all duration-500;
+  }
+
+  .luxury-card:hover {
+    @apply border-gold/40;
+    box-shadow: 0 10px 40px hsl(43 74% 49% / 0.1);
+  }
+
+  .luxury-input {
+    @apply bg-input border border-gold/20 text-foreground placeholder:text-muted-foreground focus:border-gold/50 focus:ring-1 focus:ring-gold/30 transition-all duration-300;
+  }
+
+  .luxury-button {
+    @apply bg-primary text-primary-foreground font-display uppercase tracking-widest text-sm py-3 px-8 transition-all duration-300 hover:bg-gold-light;
+  }
+
+  .luxury-button-outline {
+    @apply border border-gold/50 text-gold font-display uppercase tracking-widest text-sm py-3 px-8 transition-all duration-300 hover:bg-gold/10 hover:border-gold;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .animate-fade-up {
+    animation: fadeUp 0.8s ease-out forwards;
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.6s ease-out forwards;
+  }
+
+  .animate-scale-in {
+    animation: scaleIn 0.5s ease-out forwards;
+  }
+
+  .animate-shimmer {
+    animation: shimmer 3s infinite;
+  }
+
+  .delay-100 { animation-delay: 100ms; }
+  .delay-200 { animation-delay: 200ms; }
+  .delay-300 { animation-delay: 300ms; }
+  .delay-400 { animation-delay: 400ms; }
+  .delay-500 { animation-delay: 500ms; }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes shimmer {
+  0% { left: -100%; }
+  100% { left: 100%; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes pulse-gold {
+  0%, 100% { box-shadow: 0 0 20px hsl(43 74% 49% / 0.3); }
+  50% { box-shadow: 0 0 40px hsl(43 74% 49% / 0.5); }
+}

@@ -1,0 +1,198 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 4%;
+    --foreground: 40 30% 92%;
+    --card: 0 0% 7%;
+    --card-foreground: 40 30% 92%;
+    --primary: 43 74% 49%;
+    --primary-foreground: 0 0% 4%;
+    --secondary: 0 0% 12%;
+    --secondary-foreground: 40 30% 92%;
+    --muted: 0 0% 15%;
+    --muted-foreground: 40 10% 60%;
+    --accent: 43 60% 40%;
+    --accent-foreground: 40 30% 92%;
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 40 30% 92%;
+    --border: 43 30% 20%;
+    --input: 0 0% 15%;
+    --ring: 43 74% 49%;
+    --radius: 0.25rem;
+    --gold: 43 74% 49%;
+    --gold-light: 43 80% 60%;
+    --gold-dark: 43 70% 35%;
+    --amber: 36 90% 45%;
+    --champagne: 40 40% 75%;
+    --cream: 40 30% 92%;
+    --noir: 0 0% 4%;
+    --charcoal: 0 0% 10%;
+  }
+
+  * {
+    border-color: hsl(var(--border));
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-family: 'Montserrat', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', serif;
+  }
+}
+
+@layer components {
+  .luxury-text {
+    background: linear-gradient(to right, hsl(var(--gold)), hsl(var(--champagne)), hsl(var(--gold)));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .gold-border {
+    border: 1px solid hsl(var(--gold) / 0.3);
+  }
+
+  .gold-glow {
+    box-shadow: 0 0 30px hsl(var(--gold) / 0.2), 0 0 60px hsl(var(--gold) / 0.1);
+  }
+
+  .luxury-card {
+    background-color: hsl(var(--card));
+    border: 1px solid hsl(var(--gold) / 0.2);
+    border-radius: 0.125rem;
+    transition: all 0.5s ease;
+  }
+
+  .luxury-card:hover {
+    border-color: hsl(var(--gold) / 0.4);
+    box-shadow: 0 10px 40px hsl(var(--gold) / 0.1);
+  }
+
+  .luxury-input {
+    background-color: hsl(var(--input));
+    border: 1px solid hsl(var(--gold) / 0.2);
+    color: hsl(var(--foreground));
+    transition: all 0.3s ease;
+  }
+
+  .luxury-input:focus {
+    border-color: hsl(var(--gold) / 0.5);
+    outline: none;
+    box-shadow: 0 0 0 1px hsl(var(--gold) / 0.3);
+  }
+
+  .luxury-input::placeholder {
+    color: hsl(var(--muted-foreground));
+  }
+
+  .luxury-button {
+    background-color: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+    font-family: 'Playfair Display', serif;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    font-size: 0.875rem;
+    padding: 0.75rem 2rem;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+  }
+
+  .luxury-button:hover {
+    background-color: hsl(var(--gold-light));
+  }
+
+  .luxury-button-outline {
+    border: 1px solid hsl(var(--gold) / 0.5);
+    color: hsl(var(--gold));
+    background: transparent;
+    font-family: 'Playfair Display', serif;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    font-size: 0.875rem;
+    padding: 0.75rem 2rem;
+    transition: all 0.3s ease;
+    cursor: pointer;
+  }
+
+  .luxury-button-outline:hover {
+    background-color: hsl(var(--gold) / 0.1);
+    border-color: hsl(var(--gold));
+  }
+
+  .font-display {
+    font-family: 'Playfair Display', serif;
+  }
+
+  .font-body {
+    font-family: 'Montserrat', sans-serif;
+  }
+
+  .font-sans {
+    font-family: 'Cormorant Garamond', serif;
+  }
+}
+
+@layer utilities {
+  .animate-fade-up {
+    animation: fadeUp 0.8s ease-out forwards;
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.6s ease-out forwards;
+  }
+
+  .animate-scale-in {
+    animation: scaleIn 0.5s ease-out forwards;
+  }
+
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) translateX(-50%); }
+  50% { transform: translateY(-10px) translateX(-50%); }
+}
